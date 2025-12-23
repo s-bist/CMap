@@ -1,0 +1,30 @@
+{
+  "compileOnSave": false,
+  "compilerOptions": {
+    "rootDir": ".",
+    "sourceMap": true,
+    "declaration": false,
+    "moduleResolution": "node",
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
+    "importHelpers": true,
+    "target": "es2015",
+    "module": "esnext",
+    "lib": ["es2020", "dom"],
+    "skipLibCheck": true,
+    "skipDefaultLibCheck": true,
+    "baseUrl": ".",
+    "paths": {
+      "@cmap/feature-client": [
+        "libs/frontend/features/feature-client/src/index.ts"
+      ],
+      "@cmap/feature-auth": [
+        "libs/frontend/features/feature-auth/src/index.ts"
+      ],
+      "@cmap/feature-dashboard": [
+        "libs/frontend/features/feature-dashboard/src/index.ts"
+      ]
+    }
+  },
+  "exclude": ["node_modules", "tmp"]
+}

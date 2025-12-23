@@ -1,0 +1,40 @@
+<div class="dashboard-wrapper">
+    <nav class="navbar">
+      <div class="brand">CMAP Portal</div>
+      
+      <div class="nav-links">
+        @if (authService.currentUser() === 'admin') {
+          <a routerLink="create-client" class="nav-item">Add Client</a>
+          <a class="nav-item disabled">Add Competencies</a>
+          <a class="nav-item disabled">Add Users</a>
+        }
+  
+        @if (authService.currentUser() === 'user') {
+          <a class="nav-item">Start Assessment</a>
+          <a class="nav-item">My Progress</a>
+        }
+      </div>
+  
+      <div class="user-section">
+        <span class="user-badge">{{ authService.currentUser() | titlecase }}</span>
+        <button (click)='onLogout()' class="logout-btn">Logout</button>
+      </div>
+    </nav>
+  
+    <main class="content">
+      @if (!authService.currentUser()) {
+        <div class="warning">
+          No active session found. Please <a routerLink="/login">Login</a>.
+        </div>
+      } @else {
+        <header class="page-header">
+          <h1>Dashboard Overview</h1>
+          <p>Welcome back, you are logged in as an <strong>{{ authService.currentUser() }}</strong>.</p>
+        </header>
+  
+        <div class="router-outlet-container">
+          <router-outlet></router-outlet>
+        </div>
+      }
+    </main>
+  </div>

@@ -1,0 +1,30 @@
+<div class="login-container">
+    <div class="login-card">
+      <div class="login-header">
+        <h2>CMAP Portal</h2>
+        <p>Please enter your username to continue</p>
+      </div>
+  
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input 
+          type="text" 
+          id="username"
+          [(ngModel)]="username" 
+          name="username"
+          placeholder="e.g. admin or user"
+          class="login-input"
+          (keyup.enter)="onLogin()"
+        />
+      </div>
+  
+      <button class="login-button" (click)="onLogin()">
+        Sign In
+      </button>
+  
+      <div class="login-footer">
+        <p>Use <strong>admin</strong> for management tools</p>
+        <p>Use <strong>user</strong> for assessments</p>
+      </div>
+    </div>
+  </div>
